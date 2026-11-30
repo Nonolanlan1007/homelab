@@ -71,6 +71,28 @@ spec:
           periodSeconds: 5
           timeoutSeconds: 5
           failureThreshold: 10
+      - name: indexer
+        image: manticoresearch/manticore:10.1.0
+        restartPolicy: Always
+        resources:
+          requests:
+            cpu: "20m"
+            memory: "128Mi"
+        ports:
+          - containerPort: 9308
+            protocol: TCP
+        volumeMounts:
+          - name: affine-data
+            mountPath: /var/lib/manticore
+            subPath: manticore
+        startupProbe:
+          httpGet:
+            path: /
+            port: 9308
+          initialDelaySeconds: 2
+          periodSeconds: 5
+          timeoutSeconds: 5
+          failureThreshold: 12
       - name: migration
         image: ghcr.io/toeverything/affine:0.27.4
         command: ["node"]
@@ -78,6 +100,11 @@ spec:
         envFrom:
         - secretRef:
             name: affine-secrets
+        env:
+          - name: AFFINE_INDEXER_ENABLED
+            value: "true"
+          - name: AFFINE_INDEXER_SEARCH_ENDPOINT
+            value: "http://localhost:9308"
         resources:
           requests:
             cpu: "20m"
@@ -94,6 +121,11 @@ spec:
         envFrom:
         - secretRef:
             name: affine-secrets
+        env:
+          - name: AFFINE_INDEXER_ENABLED
+            value: "true"
+          - name: AFFINE_INDEXER_SEARCH_ENDPOINT
+            value: "http://localhost:9308"
         resources:
           requests:
             cpu: "100m"
