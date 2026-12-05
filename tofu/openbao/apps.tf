@@ -16,10 +16,6 @@ locals {
       service_account_name      = "convertx-sa"
       service_account_namespace = "default"
     }
-    dewarr = {
-      service_account_name      = "dewarr-sa"
-      service_account_namespace = "default"
-    }
     gitea = {
       service_account_name      = "gitea-sa"
       service_account_namespace = "default"
