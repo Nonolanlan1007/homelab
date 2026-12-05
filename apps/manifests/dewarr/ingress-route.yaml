@@ -1,0 +1,18 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: dewarr
+spec:
+  entryPoints:
+    - websecure
+  tls:
+    certResolver: cloudflare
+  routes:
+    - match: Host(`dewarr.lazyduck.fr`)
+      kind: Rule
+      services:
+        - name: dewarr
+          port: 8000
+      middlewares:
+        - name: internal-only
+          namespace: kube-system
