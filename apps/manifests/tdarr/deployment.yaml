@@ -23,7 +23,7 @@ spec:
           claimName: jellyfin-medias-pv-claim
       containers:
       - name: tdarr
-        image: ghcr.io/haveagitgat/tdarr:2.96.01 
+        image: ghcr.io/haveagitgat/tdarr:3.12.00
         resources:
           requests:
             cpu: "20m"
