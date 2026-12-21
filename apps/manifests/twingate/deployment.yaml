@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
       - name: twingate
-        image: twingate/connector:1.97.0
+        image: twingate/connector:1.98.0
         resources:
           requests:
             cpu: "20m"
