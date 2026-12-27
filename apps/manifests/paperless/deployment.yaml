@@ -64,7 +64,7 @@ spec:
             mountPath: /usr/src/paperless/media
 
       - name: broker
-        image: redis:7
+        image: redis:8
         resources:
           requests:
             cpu: "10m"
