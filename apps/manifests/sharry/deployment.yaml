@@ -51,7 +51,7 @@ spec:
             mountPath: /opt/sharry-data
 
       - name: db
-        image: postgres:17
+        image: postgres:19
         resources:
           requests:
             cpu: "20m"
