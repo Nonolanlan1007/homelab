@@ -26,7 +26,7 @@ spec:
           claimName: immich-library-pv-claim
       containers:
       - name: immich-server
-        image: ghcr.io/immich-app/immich-server:v3.4.2
+        image: ghcr.io/immich-app/immich-server:v4.0.1
         resources:
           requests:
             cpu: "40m"
@@ -48,14 +48,19 @@ spec:
                 key: DB_PASSWORD
           - name: REDIS_HOSTNAME
             value: localhost
-          - name: IMMICH_MACHINE_LEARNING_URL
+          - name: IMMICH_CONFIG_MACHINE_LEARNING_URLS
             value: http://localhost:3003
+          - name: IMMICH_VERSION
+            value: v4
         volumeMounts:
           - name: library-data
             mountPath: /usr/src/app/upload
+          - name: local-data
+            mountPath: /cache
+            subPath: cache
 
       - name: immich-machine-learning
-        image: ghcr.io/immich-app/immich-machine-learning:v3.4.2
+        image: ghcr.io/immich-app/immich-machine-learning:v4.0.1
         resources:
           requests:
             cpu: "40m"
@@ -76,7 +81,7 @@ spec:
             memory: "64Mi"
 
       - name: postgres
-        image: ghcr.io/immich-app/postgres:14-vectorchord0.4.3-pgvectors0.2.0
+        image: ghcr.io/immich-app/postgres:19-vectorchord1.5.0-upgrade
         resources:
           requests:
             cpu: "20m"
