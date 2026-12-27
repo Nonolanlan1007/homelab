@@ -72,6 +72,10 @@ spec:
             value: "false"
           - name: ENABLE_SEAFILE_AI
             value: "false"
+          - name: ENABLE_SEAFDAV
+            value: "false"
+          - name: CSRF_TRUSTED_ORIGINS
+            value: $(SEAFILE_SERVER_PROTOCOL)://$(SEAFILE_SERVER_HOSTNAME)
           - name: MD_FILE_COUNT_LIMIT
             value: "100000"
         volumeMounts:
