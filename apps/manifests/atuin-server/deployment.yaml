@@ -22,7 +22,7 @@ spec:
             claimName: atuin-server-data
       initContainers:
         - name: postgresql
-          image: postgres:14
+          image: postgres:19
           restartPolicy: Always
           ports:
             - containerPort: 5432
