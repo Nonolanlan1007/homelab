@@ -20,7 +20,7 @@ spec:
       terminationGracePeriodSeconds: 120
       containers:
       - name: postgresql
-        image: docker.io/library/postgres:16-alpine
+        image: docker.io/library/postgres:19-alpine
         resources:
           requests:
             cpu: "20m"
