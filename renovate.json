@@ -1,7 +1,11 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": ["local>nolhan/renovate-config"],
-  "ignoreTests": true,
+  "schedule": ["at any time"],
+  "internalChecksFilter": "none",
+  "internalChecksAsSuccess": true,
+  "prHourlyLimit": 0,
+  "prConcurrentLimit": 0,
   "kubernetes": {
     "managerFilePatterns": ["/(^|/)(deployment|cronjobs)\\.ya?ml$/"]
   },
@@ -10,6 +14,12 @@
       "description": "Override shared config: don't pin docker images to a digest, tag-only updates",
       "matchDatasources": ["docker"],
       "pinDigests": false
+    },
+    {
+      "description": "One PR per app directory instead of a single PR for the whole repo",
+      "matchFileNames": ["**/*"],
+      "additionalBranchPrefix": "{{parentDir}}-",
+      "commitMessageSuffix": "({{parentDir}})"
     }
   ]
 }
