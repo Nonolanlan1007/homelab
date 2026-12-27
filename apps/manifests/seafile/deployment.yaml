@@ -24,7 +24,7 @@ spec:
           claimName: seafile-data-pv-claim
       containers:
       - name: seafile
-        image: seafileltd/seafile-mc:13.0.32
+        image: seafileltd/seafile-mc:14.0.12
         resources:
           requests:
             cpu: "40m"
@@ -72,6 +72,10 @@ spec:
             value: "false"
           - name: ENABLE_SEAFILE_AI
             value: "false"
+          - name: ENABLE_SEAFDAV
+            value: "false"
+          - name: CSRF_TRUSTED_ORIGINS
+            value: $(SEAFILE_SERVER_PROTOCOL)://$(SEAFILE_SERVER_HOSTNAME)
           - name: MD_FILE_COUNT_LIMIT
             value: "100000"
         volumeMounts:
@@ -86,7 +90,7 @@ spec:
             memory: "64Mi"
 
       - name: db
-        image: mariadb:12.3
+        image: mariadb:13.1
         resources:
           requests:
             cpu: "40m"
