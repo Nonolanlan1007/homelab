@@ -23,7 +23,7 @@ spec:
             claimName: gitea-data-pvc
       containers:
       - name: gitea
-        image: docker.gitea.com/gitea:1.27.3
+        image: docker.gitea.com/gitea:29.0.0
         resources:
           requests:
             cpu: "20m"
@@ -62,7 +62,7 @@ spec:
             mountPath: /data
 
       - name: db
-        image: docker.io/library/postgres:14
+        image: docker.io/library/postgres:19
         resources:
           requests:
             cpu: "20m"
