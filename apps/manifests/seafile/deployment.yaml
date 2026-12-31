@@ -24,7 +24,7 @@ spec:
           claimName: seafile-data-pv-claim
       containers:
       - name: seafile
-        image: seafileltd/seafile-mc:14.0.12
+        image: seafileltd/seafile-mc:14.0.13
         resources:
           requests:
             cpu: "40m"
@@ -83,7 +83,7 @@ spec:
             mountPath: /shared
 
       - name: redis
-        image: redis:8.10.3
+        image: redis:8.12.2
         resources:
           requests:
             cpu: "10m"
