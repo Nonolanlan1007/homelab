@@ -6,6 +6,8 @@ metadata:
       app: matomo
 spec:
   replicas: 1
+  strategy:
+    type: Recreate
   selector:
       matchLabels:
         app: matomo
@@ -62,6 +64,8 @@ spec:
               secretKeyRef:
                 name: matomo-secrets
                 key: MATOMO_DATABASE_PASSWORD
+          - name: MARIADB_AUTO_UPGRADE
+            value: "1"
         volumeMounts:
           - name: matomo-storage
             mountPath: /var/lib/mysql
