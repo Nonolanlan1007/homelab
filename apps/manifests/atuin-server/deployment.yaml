@@ -67,7 +67,7 @@ spec:
             failureThreshold: 10
       containers:
         - name: atuin
-          image: ghcr.io/atuinsh/atuin:18.25.1
+          image: ghcr.io/atuinsh/atuin:18.30.1
           args:
             - start
           envFrom:
