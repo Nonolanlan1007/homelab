@@ -20,6 +20,20 @@
       "matchFileNames": ["**/*"],
       "additionalBranchPrefix": "{{parentDir}}-",
       "commitMessageSuffix": "({{parentDir}})"
+    },
+    {
+      "description": "Ignore legacy linuxserver tags (14.3.9, 20.04.1) that sort above real releases",
+      "matchPackageNames": ["linuxserver/qbittorrent"],
+      "allowedVersions": "<14"
+    },
+    {
+      "description": "Read immich versions from GitHub releases, its ghcr.io tag lists are too large to page through reliably",
+      "matchPackageNames": [
+        "ghcr.io/immich-app/immich-server",
+        "ghcr.io/immich-app/immich-machine-learning"
+      ],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "immich-app/immich"
     }
   ]
 }
