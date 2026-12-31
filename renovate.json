@@ -7,7 +7,7 @@
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
   "kubernetes": {
-    "managerFilePatterns": ["/(^|/)(deployment|cronjobs)\\.ya?ml$/"]
+    "managerFilePatterns": ["/(^|/)(deployment|cronjobs?)\\.ya?ml$/"]
   },
   "packageRules": [
     {
