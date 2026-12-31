@@ -25,7 +25,7 @@ spec:
           claimName: linkwarden-data-pv-claim
       containers:
       - name: linkwarden
-        image: ghcr.io/linkwarden/linkwarden:v2.17.0
+        image: ghcr.io/linkwarden/linkwarden:v2.18.0
         resources:
           requests:
             cpu: "40m"
@@ -76,7 +76,7 @@ spec:
             subPath: postgres
 
       - name: meilisearch
-        image: getmeili/meilisearch:v1.57.0
+        image: getmeili/meilisearch:v1.60.2
         env:
           - name: MEILI_UPGRADE_DB
             value: "true"
